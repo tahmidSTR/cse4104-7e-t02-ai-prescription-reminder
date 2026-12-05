@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/auth/register
+method: POST
+body:
+  type: json
+  content: '{"name":"Test User","email":"test@example.com","password":"pass1234"}'
+order: 1000

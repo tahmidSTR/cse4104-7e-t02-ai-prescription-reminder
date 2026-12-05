@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/users/me/dose-times
+method: PATCH
+body:
+  type: json
+  content: '{"morningTime":"25:99","noonTime":"13:00","nightTime":"21:00"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1cxe}}"
+order: 9000
