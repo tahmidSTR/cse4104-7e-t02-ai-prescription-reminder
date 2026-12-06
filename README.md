@@ -95,7 +95,6 @@ cse4104-7e-t02-ai-prescription-reminder/
 │   ├── package.json    # Dependencies and scripts
 │   └── .env.example    # Template for environment variables
 ├── database/           # schema.sql and seed.sql
-├── design/             # UI/UX design files
 ├── documentation/      # Reports and design documents
 ├── postman/            # Postman API collection
 ├── frontend/           # Android app source (React + Capacitor)
