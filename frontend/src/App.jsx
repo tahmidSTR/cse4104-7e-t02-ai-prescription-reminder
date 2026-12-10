@@ -2,8 +2,12 @@ import { useEffect } from 'react';
 import { Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext.jsx';
 import BottomNav from './components/BottomNav.jsx';
-import { Page, H1 } from './components/ui.jsx';
 import Login from './screens/Login.jsx';
+import Register from './screens/Register.jsx';
+import Home from './screens/Home.jsx';
+import History from './screens/History.jsx';
+import Profile from './screens/Profile.jsx';
+
 
 // The app is designed for Android phones only.
 // On a bigger screen it stays a centred, phone-sized column.
@@ -42,13 +46,15 @@ export default function App() {
     <Routes>
       <Route element={<Shell />}>
         <Route path="/login" element={<Public><Login /></Public>} />
+        <Route path="/register" element={<Public><Register /></Public>} />
         <Route element={<Protected />}>
           <Route element={<Tabs />}>
-            {/* Temporary placeholder: replace this when the Home screen is added */}
-            <Route path="/home" element={<Page><H1>Home (coming soon)</H1></Page>} />
+            <Route path="/home" element={<Home />} />
+            <Route path="/history" element={<History />} />
+            <Route path="/profile" element={<Profile />} />
           </Route>
         </Route>
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        <Route path="*" element={<Navigate to="/home" replace />} />
       </Route>
     </Routes>
   );
