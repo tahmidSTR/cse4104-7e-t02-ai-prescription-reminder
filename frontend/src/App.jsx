@@ -7,6 +7,9 @@ import Register from './screens/Register.jsx';
 import Home from './screens/Home.jsx';
 import History from './screens/History.jsx';
 import Profile from './screens/Profile.jsx';
+import Prescriptions from './screens/Prescriptions.jsx';
+import PrescriptionDetail from './screens/PrescriptionDetail.jsx';
+import MedicineInfo from './screens/MedicineInfo.jsx';
 
 
 // The app is designed for Android phones only.
@@ -52,7 +55,10 @@ export default function App() {
             <Route path="/home" element={<Home />} />
             <Route path="/history" element={<History />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/medicines" element={<Prescriptions />} />
           </Route>
+           <Route path="/medicines/rx/:id" element={<PrescriptionDetail />} />
+           <Route path="/medicines/info/:name" element={<MedicineInfo />} />
         </Route>
         <Route path="*" element={<Navigate to="/home" replace />} />
       </Route>
