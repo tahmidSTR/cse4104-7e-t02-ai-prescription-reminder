@@ -1,1 +1,37 @@
 @import "tailwindcss";
+
+/* Design tokens taken from the UI/UX design (teal brand, navy text, soft grey background) */
+@theme {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-brand: #0b7570;
+  --color-brand-dark: #095c58;
+  --color-ink: #16233a;
+  --color-muted: #5b6b7a;
+  --color-surface: #f0f4f4;
+  --color-line: #d5dede;
+  --color-morning: #8fd0f5;
+  --color-noon: #fdb07e;
+  --color-night: #8a93a3;
+  --color-caution-bg: #fff3c4;
+  --color-caution-line: #f2d36b;
+  --color-good-bg: #dcf3e1;
+  --color-good: #1d6b3a;
+  --color-bad-bg: #fadada;
+  --color-bad: #9e1b1b;
+  --color-due-bg: #e1e6fb;
+  --color-due: #2c3a9e;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #dfe5e7;
+  -webkit-tap-highlight-color: transparent;
+  font-size: 16px;
+}
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+input { font: inherit; }
+:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
