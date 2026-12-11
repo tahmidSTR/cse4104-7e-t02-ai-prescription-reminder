@@ -12,6 +12,8 @@ import PrescriptionDetail from './screens/PrescriptionDetail.jsx';
 import MedicineInfo from './screens/MedicineInfo.jsx';
 import DayTimes from './screens/DayTimes.jsx';
 import SetStart from './screens/SetStart.jsx';
+import Scan from './screens/Scan.jsx';
+import Preview from './screens/Preview.jsx';
 
 // The app is designed for Android phones only.
 // On a bigger screen it stays a centred, phone-sized column.
@@ -64,6 +66,8 @@ export default function App() {
           <Route path="/medicines/info/:name" element={<MedicineInfo />} />
           <Route path="/profile/times" element={<DayTimes />} />
           <Route path="/profile/times/:slot" element={<SetStart />} />
+          <Route path="/scan" element={<Scan />} />
+          <Route path="/scan/preview" element={<Preview />} />
         </Route>
         <Route path="*" element={<Navigate to="/home" replace />} />
       </Route>
