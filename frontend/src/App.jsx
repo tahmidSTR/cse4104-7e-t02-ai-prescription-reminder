@@ -14,6 +14,11 @@ import DayTimes from './screens/DayTimes.jsx';
 import SetStart from './screens/SetStart.jsx';
 import Scan from './screens/Scan.jsx';
 import Preview from './screens/Preview.jsx';
+import Reading from './screens/Reading.jsx';
+import CheckResult from './screens/CheckResult.jsx';
+import EditMedicine from './screens/EditMedicine.jsx';
+import NothingFound from './screens/NothingFound.jsx';
+import Confirmed from './screens/Confirmed.jsx';
 
 // The app is designed for Android phones only.
 // On a bigger screen it stays a centred, phone-sized column.
@@ -66,8 +71,14 @@ export default function App() {
           <Route path="/medicines/info/:name" element={<MedicineInfo />} />
           <Route path="/profile/times" element={<DayTimes />} />
           <Route path="/profile/times/:slot" element={<SetStart />} />
+          {/* Scan flow */}
           <Route path="/scan" element={<Scan />} />
           <Route path="/scan/preview" element={<Preview />} />
+          <Route path="/scan/reading" element={<Reading />} />
+          <Route path="/scan/check" element={<CheckResult />} />
+          <Route path="/scan/edit/:id" element={<EditMedicine />} />
+          <Route path="/scan/none" element={<NothingFound />} />
+          <Route path="/scan/confirmed" element={<Confirmed />} />
         </Route>
         <Route path="*" element={<Navigate to="/home" replace />} />
       </Route>
