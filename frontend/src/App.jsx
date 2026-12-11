@@ -10,7 +10,8 @@ import Profile from './screens/Profile.jsx';
 import Prescriptions from './screens/Prescriptions.jsx';
 import PrescriptionDetail from './screens/PrescriptionDetail.jsx';
 import MedicineInfo from './screens/MedicineInfo.jsx';
-
+import DayTimes from './screens/DayTimes.jsx';
+import SetStart from './screens/SetStart.jsx';
 
 // The app is designed for Android phones only.
 // On a bigger screen it stays a centred, phone-sized column.
@@ -33,7 +34,7 @@ function Protected() {
   return user ? <Outlet /> : <Navigate to="/login" replace />;
 }
 
-// Screens that show the bottom navigation bar (Home, History, Medicines, Profile)
+// Screens that show the bottom navigation bar
 function Tabs() {
   return (<><div className="flex flex-1 flex-col"><Outlet /></div><BottomNav /></>);
 }
@@ -51,14 +52,18 @@ export default function App() {
         <Route path="/login" element={<Public><Login /></Public>} />
         <Route path="/register" element={<Public><Register /></Public>} />
         <Route element={<Protected />}>
+          {/* Screens with the bottom navigation bar */}
           <Route element={<Tabs />}>
             <Route path="/home" element={<Home />} />
             <Route path="/history" element={<History />} />
-            <Route path="/profile" element={<Profile />} />
             <Route path="/medicines" element={<Prescriptions />} />
+            <Route path="/profile" element={<Profile />} />
           </Route>
-           <Route path="/medicines/rx/:id" element={<PrescriptionDetail />} />
-           <Route path="/medicines/info/:name" element={<MedicineInfo />} />
+          {/* Full screens without the bottom navigation bar */}
+          <Route path="/medicines/rx/:id" element={<PrescriptionDetail />} />
+          <Route path="/medicines/info/:name" element={<MedicineInfo />} />
+          <Route path="/profile/times" element={<DayTimes />} />
+          <Route path="/profile/times/:slot" element={<SetStart />} />
         </Route>
         <Route path="*" element={<Navigate to="/home" replace />} />
       </Route>
