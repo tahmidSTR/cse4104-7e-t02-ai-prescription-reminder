@@ -19,6 +19,8 @@ import CheckResult from './screens/CheckResult.jsx';
 import EditMedicine from './screens/EditMedicine.jsx';
 import NothingFound from './screens/NothingFound.jsx';
 import Confirmed from './screens/Confirmed.jsx';
+import ReminderPreview from './screens/ReminderPreview.jsx';
+import CaregiverView from './screens/CaregiverView.jsx';
 
 // The app is designed for Android phones only.
 // On a bigger screen it stays a centred, phone-sized column.
@@ -79,6 +81,9 @@ export default function App() {
           <Route path="/scan/edit/:id" element={<EditMedicine />} />
           <Route path="/scan/none" element={<NothingFound />} />
           <Route path="/scan/confirmed" element={<Confirmed />} />
+          {/* Reminder preview and optional caregiver screen */}
+          <Route path="/reminder" element={<ReminderPreview />} />
+          <Route path="/caregiver" element={<CaregiverView />} />
         </Route>
         <Route path="*" element={<Navigate to="/home" replace />} />
       </Route>
