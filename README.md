@@ -85,19 +85,125 @@ The system supports, and does not replace, the advice of a doctor or pharmacist.
 ## Project Structure
 
 ```
-cse4104-7e-t02-ai-prescription-reminder/
-├── backend/            # Node.js + Express REST API
-│   ├── src/
-│   │   ├── config/     # Database connection
-│   │   ├── middleware/ # JWT authentication, error handler
-│   │   └── routes/     # auth and users routes
-│   ├── server.js       # Entry point
-│   ├── package.json    # Dependencies and scripts
-│   └── .env.example    # Template for environment variables
-├── database/           # schema.sql and seed.sql
-├── documentation/      # Reports and design documents
-├── postman/            # Postman API collection
-├── frontend/           # Android app source (React + Capacitor)
+├── .postman
+│   └── resources.yaml
+├── backend
+│   ├── src
+│   │   ├── config
+│   │   │   └── db.js
+│   │   ├── middleware
+│   │   │   ├── auth.js
+│   │   │   └── errorHandler.js
+│   │   └── routes
+│   │       ├── auth.js
+│   │       ├── medicines.js
+│   │       ├── profile.js
+│   │       └── users.js
+│   ├── .env.example
+│   ├── package-lock.json
+│   ├── package.json
+│   └── server.js
+├── database
+│   ├── schema.sql
+│   └── seed.sql
+├── documentation
+│   ├── CSE4104-7E-T02_Backend_Development_and_Database_Implementation.pdf
+│   └── CSE4104-7E-T02_UI-UX_Design_and_Development_Planning.pdf
+├── frontend
+│   ├── public
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   ├── src
+│   │   ├── components
+│   │   │   ├── BottomNav.jsx
+│   │   │   ├── Icons.jsx
+│   │   │   └── ui.jsx
+│   │   ├── context
+│   │   │   ├── AuthContext.jsx
+│   │   │   └── FlowContext.jsx
+│   │   ├── hooks
+│   │   │   └── useAsync.js
+│   │   ├── screens
+│   │   │   ├── CaregiverView.jsx
+│   │   │   ├── CheckResult.jsx
+│   │   │   ├── Confirmed.jsx
+│   │   │   ├── DayTimes.jsx
+│   │   │   ├── EditMedicine.jsx
+│   │   │   ├── History.jsx
+│   │   │   ├── Home.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── MedicineInfo.jsx
+│   │   │   ├── NothingFound.jsx
+│   │   │   ├── PrescriptionDetail.jsx
+│   │   │   ├── Prescriptions.jsx
+│   │   │   ├── Preview.jsx
+│   │   │   ├── Profile.jsx
+│   │   │   ├── Reading.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── ReminderPreview.jsx
+│   │   │   ├── Scan.jsx
+│   │   │   └── SetStart.jsx
+│   │   ├── services
+│   │   │   ├── api.js
+│   │   │   └── mockData.js
+│   │   ├── utils
+│   │   │   ├── image.js
+│   │   │   └── time.js
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .gitignore
+│   ├── .oxlintrc.json
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   └── vite.config.js
+├── postman
+│   ├── collections
+│   │   └── CSE4104-7E-T02 API Tests
+│   │       ├── .resources
+│   │       │   └── definition.yaml
+│   │       ├── Test 1-Register (201).request.yaml
+│   │       ├── Test 2-Duplicate Email (400).request.yaml
+│   │       ├── Test 3-Validation Error (400).request.yaml
+│   │       ├── Test 4-Login (200).request.yaml
+│   │       ├── Test 5-Invalid Login (401).request.yaml
+│   │       ├── Test 6-Profile No Token (401).request.yaml
+│   │       ├── Test 7-Profile With Token (200).request.yaml
+│   │       ├── Test 8-Valid Dose Times (200).request.yaml
+│   │       └── Test 9-Invalid Dose Time (400).request.yaml
+│   │       ├── Test 10-Frontend Profile With Token (200).request.yaml
+│   │       ├── Test 11-Frontend Profile No Token (401).request.yaml
+│   │       ├── Test 12-Frontend Dose Times (200).request.yaml
+│   │       ├── Test 13-Profile After Save (200).request.yaml
+│   │       ├── Test 14-Frontend Invalid Dose Time (400).request.yaml
+│   │       ├── Test 15-Medicine Search (200).request.yaml
+│   │       ├── Test 16-Medicine Detail (200).request.yaml
+│   │       ├── Test 17-Medicine Not Found (404).request.yaml
+│   ├── globals
+│   │   └── workspace.globals.yaml
+│   └── .gitkeep
+├── screenshots
+│   ├── 1. Testing the database.png
+│   ├── 2. Localhost API health Status-OK.png
+│   ├── 3. Test 1-Register (201).png
+│   ├── 4. Test 2-Duplicate Email (400).png
+│   ├── 5. Test 3-Validation Error (400).png
+│   ├── 6. Test 4-Login (200).png
+│   ├── 7. Test 5-Invalid Login (401).png
+│   ├── 8. Test 6-Profile No Token (401).png
+│   └── 9. Test 7-Profile With Token (200).png
+│   ├── 10. Test 8-Valid Dose Times (200).png
+│   ├── 11. Test 9-Invalid Dose Time (400).png
+│   ├── 12. Test 10-Frontend Profile With Token (200).png
+│   ├── 13. Test 11-Frontend Profile No Token (401).png
+│   ├── 14. Test 12-Frontend Dose Times (200).png
+│   ├── 15. Test 13-Profile After Save (200).png
+│   ├── 16. Test 14-Frontend Invalid Dose Time (400).png
+│   ├── 17. Test 15-Medicine Search (200).png
+│   ├── 18. Test 16-Medicine Detail (200).png
+│   ├── 19. Test 17-Medicine Not Found (404).png
+├── .gitignore
 └── README.md
 ```
 
