@@ -147,7 +147,7 @@ cp .env.example .env
 
 | Variable | Description |
 |---|---|
-| `PORT` | Port the server listens on (default `3000`) |
+| `PORT` | Port the server listens on (default `5000`) |
 | `DATABASE_URL` | Supabase PostgreSQL connection string |
 | `JWT_SECRET` | Long random text used to sign login tokens |
 
@@ -166,7 +166,7 @@ npm run dev     # development, restarts on file changes (nodemon)
 npm start       # production
 ```
 
-Open `http://localhost:3000/api/health`. You should see `{"status":"ok"}`.
+Open `http://localhost:5000/api/health`. You should see `{"status":"ok"}`.
 
 ### Frontend
 

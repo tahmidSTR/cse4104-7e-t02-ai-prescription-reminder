@@ -3,3 +3,18 @@ variables:
   - key: json_web_token_1cxe
     secret: true
     disabled: false
+  - key: baseUrl
+    value: ""
+    disabled: false
+  - key: Log in token
+    secret: true
+    disabled: false
+    source:
+      provider: postman
+      postman:
+        type: local
+        secretId: 28484410-1808-42c3-9a4e-80e46d422307
+        vaultId: local
+  - key: json_web_token_10si
+    secret: true
+    disabled: false

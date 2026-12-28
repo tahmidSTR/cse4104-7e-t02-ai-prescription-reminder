@@ -1,0 +1,11 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/medicines/search?q=napa"
+method: GET
+queryParams:
+  q: napa
+auth:
+  type: bearer
+  credentials:
+    token: "{{Log in token}}"
+order: 16000

@@ -1,0 +1,48 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/profile/dose-times"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"morning_time\": \"25:99\",\r
+
+    \    \"noon_time\": \"13:00\",\r
+
+    \    \"night_time\": \"21:00\",\r
+
+    \    \"day_times\": {\r
+
+    \        \"morning\": {\r
+
+    \            \"start\": \"05:00\",\r
+
+    \            \"meal\": \"07:30\"\r
+
+    \        },\r
+
+    \        \"noon\": {\r
+
+    \            \"start\": \"12:00\",\r
+
+    \            \"meal\": \"13:00\"\r
+
+    \        },\r
+
+    \        \"night\": {\r
+
+    \            \"start\": \"18:00\",\r
+
+    \            \"meal\": \"21:00\"\r
+
+    \        }\r
+
+    \    }\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_10si}}"
+order: 15000

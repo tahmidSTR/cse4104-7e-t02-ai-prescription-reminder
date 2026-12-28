@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/profile"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{Log in token}}"
+order: 14000

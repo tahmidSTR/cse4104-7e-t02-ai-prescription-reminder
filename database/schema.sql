@@ -7,6 +7,9 @@ CREATE TABLE users (
   morning_time TIME NOT NULL DEFAULT '08:00',
   noon_time    TIME NOT NULL DEFAULT '14:00',
   night_time   TIME NOT NULL DEFAULT '21:00',
+
+  day_times JSONB,
+  
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -33,10 +36,12 @@ CREATE TABLE prescription_items (
   prescription_id UUID NOT NULL REFERENCES prescriptions(id) ON DELETE CASCADE,
   medicine_id INT REFERENCES medicines(id) ON DELETE SET NULL,
   name_as_read VARCHAR(150) NOT NULL,
-  morning_qty INT NOT NULL DEFAULT 0 CHECK (morning_qty >= 0),
-  noon_qty    INT NOT NULL DEFAULT 0 CHECK (noon_qty >= 0),
-  night_qty   INT NOT NULL DEFAULT 0 CHECK (night_qty >= 0),
-  meal_timing VARCHAR(12) CHECK (meal_timing IN ('before meal','after meal')),
+
+  morning_qty NUMERIC(3,1) NOT NULL DEFAULT 0 CHECK (morning_qty >= 0),
+  noon_qty    NUMERIC(3,1) NOT NULL DEFAULT 0 CHECK (noon_qty >= 0),
+  night_qty   NUMERIC(3,1) NOT NULL DEFAULT 0 CHECK (night_qty >= 0),
+  meal_timing VARCHAR(12) CHECK (meal_timing IN ('before','after')),
+
   duration_days INT NOT NULL CHECK (duration_days > 0),
   confidence NUMERIC(3,2) CHECK (confidence BETWEEN 0 AND 1),
   is_uncertain BOOLEAN NOT NULL DEFAULT false,
