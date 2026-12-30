@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { useFlow } from '../context/FlowContext.jsx';
 import { TopBar, Page, Button, ErrorBox } from '../components/ui.jsx';
 import { checkImage } from '../utils/image.js';
+import { isNative, takePhotoFile, chooseGalleryFile } from '../utils/camera.js';
 
-// In the Android app, swap these two file inputs for @capacitor/camera (Camera.getPhoto) - same result: a photo file.
+// Inside the phone app the native camera plugin is used.
+// In a normal browser the two hidden file inputs below are used instead.
 export default function Scan() {
   const nav = useNavigate();
   const { setPhoto, reset } = useFlow();
@@ -12,11 +14,30 @@ export default function Scan() {
   const [error, setError] = useState('');
   useEffect(() => { reset(); /* eslint-disable-next-line */ }, []);
 
-  const onFile = (e) => {
-    const file = e.target.files?.[0]; e.target.value = '';
+  // Checks the photo (type and size) and moves on to the preview screen
+  const accept = (file) => {
     const problem = checkImage(file);
     if (problem) { setError(problem); return; }
     setPhoto(file); nav('/scan/preview');
+  };
+
+  // Browser: a file was chosen in a file input
+  const onFile = (e) => {
+    const file = e.target.files?.[0]; e.target.value = '';
+    accept(file);
+  };
+
+  // Phone app: open the native camera or gallery
+  const openNative = async (pick) => {
+    setError('');
+    try {
+      accept(await pick());
+    } catch (e) {
+      // Closing the camera is not an error. Anything else (for example a denied permission) is shown.
+      if (!/cancel/i.test(String(e?.message || e))) {
+        setError('Could not open the camera or gallery. Please allow access in your phone settings.');
+      }
+    }
   };
 
   return (
@@ -31,8 +52,8 @@ export default function Scan() {
         {error && <ErrorBox message={error} />}
         <input ref={camera} type="file" accept="image/*" capture="environment" className="hidden" onChange={onFile} />
         <input ref={gallery} type="file" accept="image/*" className="hidden" onChange={onFile} />
-        <Button onClick={() => camera.current.click()}>Take photo</Button>
-        <Button variant="ghost" className="mt-2" onClick={() => gallery.current.click()}>Choose from gallery</Button>
+        <Button onClick={() => (isNative ? openNative(takePhotoFile) : camera.current.click())}>Take photo</Button>
+        <Button variant="ghost" className="mt-2" onClick={() => (isNative ? openNative(chooseGalleryFile) : gallery.current.click())}>Choose from gallery</Button>
       </Page>
     </>
   );

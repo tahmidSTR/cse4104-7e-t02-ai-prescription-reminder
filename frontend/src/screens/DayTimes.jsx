@@ -1,6 +1,7 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
 import * as api from '../services/api.js';
+import { rescheduleAll } from '../utils/reminders.js';
 import { useFlow } from '../context/FlowContext.jsx';
 import { useAsync } from '../hooks/useAsync.js';
 import { TopBar, Page, H1, Load, Button, Notice } from '../components/ui.jsx';
@@ -38,7 +39,7 @@ export default function DayTimes() {
   const leave = () => { setTimesDraft(null); nav(onboarding ? '/home' : '/profile', { replace: true }); };
   const save = async () => {
     setBusy(true); setErr('');
-    try { await api.saveTimes(times); leave(); } catch (e) { setErr(e.message); } finally { setBusy(false); }
+    try { await api.saveTimes(times); await rescheduleAll(); leave(); } catch (e) { setErr(e.message); } finally { setBusy(false); }
   };
   const activePreset = times && Object.keys(PRESETS).find((k) => JSON.stringify(PRESETS[k]) === JSON.stringify(times));
   const editSlot = (s) => { setTimesDraft(times); nav(`/profile/times/${s}${onboarding ? '?onboarding=1' : ''}`); };

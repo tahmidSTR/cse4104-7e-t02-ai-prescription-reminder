@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import * as api from '../services/api.js';
+import { rescheduleAll } from '../utils/reminders.js';
 import { useAsync } from '../hooks/useAsync.js';
 import { TopBar, Page, Load, Card, Pill, Row, DoseCircle, Notice, Button, ConfirmDialog, ErrorBox } from '../components/ui.jsx';
 import { fmtShort } from '../utils/time.js';
@@ -15,7 +16,7 @@ export default function PrescriptionDetail() {
 
   const remove = async () => {
     setBusy(true);
-    try { await api.deletePrescription(id); nav('/medicines', { replace: true }); }   // FR-15: image, schedule and history go too
+    try { await api.deletePrescription(id); await rescheduleAll(); nav('/medicines', { replace: true }); }   // FR-15: image, schedule and history go too
     catch (e) { setErr(e.message); setAsk(false); } finally { setBusy(false); }
   };
 
