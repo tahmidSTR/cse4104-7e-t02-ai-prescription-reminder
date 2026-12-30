@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import * as api from '../services/api.js';
 import { useFlow } from '../context/FlowContext.jsx';
+import { rescheduleAll } from '../utils/reminders.js';
 import { Page, H1, Card, DoseCircle, Notice, Button, ErrorBox } from '../components/ui.jsx';
 
 export default function CheckResult() {
@@ -15,6 +16,7 @@ export default function CheckResult() {
     setBusy(true); setError('');
     try {
       const result = await api.confirm(flow.prescriptionId, { condition: flow.condition, items: flow.items });
+      await rescheduleAll(); // set the phone reminders for the confirmed schedule (never throws)
       patch({ result }); nav('/scan/confirmed', { replace: true });   // reminders are only created after this (FR-27)
     } catch (e) { setError(e.message); } finally { setBusy(false); }
   };

@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import * as api from '../services/api.js';
 import { useAsync } from '../hooks/useAsync.js';
 import { Page, Load, Card, Pill, Button, EmptyState, ErrorBox } from '../components/ui.jsx';
 import { fmt12, fmtLongDate, greeting, fmtShort } from '../utils/time.js';
+import { rescheduleAll } from '../utils/reminders.js';
 import { SLOT_LABEL } from '../services/mockData.js';
 
 export default function Home() {
@@ -11,6 +12,8 @@ export default function Home() {
   const state = useAsync(api.getDashboard, []);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  // Top up the phone reminders every time Home opens (iOS keeps only 60 at a time)
+  useEffect(() => { rescheduleAll(); }, []);
 
   const markTaken = async (id) => {
     setBusy(true); setErr('');
@@ -65,7 +68,8 @@ export default function Home() {
               </Card>
             </>
           )}
-          <Link to="/reminder" className="mt-6 block text-center text-sm font-bold text-muted underline">Preview the reminder notification</Link>
+          {/* Demo link: only shown while sample data is used */}
+          {api.isMock && <Link to="/reminder" className="mt-6 block text-center text-sm font-bold text-muted underline">Preview the reminder notification</Link>}
         </>
       )}</Load>
     </Page>
